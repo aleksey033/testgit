@@ -1,0 +1,1020 @@
+checksec --file=service
+RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      Symbols         FORTIFY Fortified       Fortifiable     FILE
+Partial RELRO   No canary found   NX enabled    No PIE          No RPATH   No RUNPATH   No Symbols        Yes   4      service
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# objdump -d -M intel service > service.asm
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# strings -tx service
+    318 /lib64/ld-linux-x86-64.so.2
+    729 fgets
+    72f setvbuf
+    737 stdin
+    73d setsockopt
+    748 perror
+    74f __printf_chk
+    75c bind
+    761 putchar
+    769 fflush
+    770 strtol
+    777 fopen
+    77d socket
+    784 fork
+    789 __memcpy_chk
+    796 __vfprintf_chk
+    7a5 dup2
+    7aa stdout
+    7b1 _exit
+    7b7 __fprintf_chk
+    7c5 __libc_start_main
+    7d7 stderr
+    7de listen
+    7e5 accept
+    7ec fclose
+    7f3 fputs
+    7f9 signal
+    800 __isoc99_sscanf
+    810 fwrite
+    817 strcmp
+    81e __errno_location
+    82f alarm
+    835 libc.so.6
+    83f GLIBC_2.7
+    849 GLIBC_2.34
+    854 GLIBC_2.3.4
+    860 GLIBC_2.2.5
+    86c __gmon_start__
+   1601 PTE1
+   1719 t$(H
+   171e T$0H
+   1723 L$8L
+   1728 D$@L
+   1735 )D$P
+   173a )L$`
+   173f )T$p
+   17d9 AVAUATL
+   1a4c []A\A]A^A_
+   1aaf |$PL
+   1ab4 t$<L
+   1abb D$<L
+   1acc D$P1
+   1bb2 |$PA
+   1c94 x L)
+   1de4 \$ H
+   1df7 L$(L
+   1e33 |$ I9
+   1f37 D4 H
+   30a8 ==================================================
+   3124    (
+   3152  1978
+   3161 ==================================================
+   3318  24
+   3394  31
+   33dd  63
+   340d : WD-%02X%02X.
+   34d3  (0..60):
+   35a6  31
+   35ec  63
+   371e : WD-%02X%02X
+   375d  WD-XXYY):
+   38f9 : "%.*s" (
+   3911 : "%.*s")
+   39f2  flag.txt)
+   39fd  WD-%2x%2x
+   3a08  wd-%2x%2x
+   3a15 /flag.txt
+   3a22 --stdio
+   3a2a socket
+   3a31 bind
+   3a36 listen
+   3a3d [wardrobe] listening on :%d
+   3a5a accept
+   3b2f 9*3$"
+   40f8 GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+   4126 .shstrtab
+   4130 .interp
+   4138 .note.gnu.property
+   414b .note.gnu.build-id
+   415e .note.ABI-tag
+   416c .gnu.hash
+   4176 .dynsym
+   417e .dynstr
+   4186 .gnu.version
+   4193 .gnu.version_r
+   41a2 .rela.dyn
+   41ac .rela.plt
+   41b6 .init
+   41bc .plt.sec
+   41c5 .text
+   41cb .fini
+   41d1 .rodata
+   41d9 .eh_frame_hdr
+   41e7 .eh_frame
+   41f1 .init_array
+   41fd .fini_array
+   4209 .dynamic
+   4212 .got
+   4217 .got.plt
+   4220 .data
+   4226 .bss
+   422b .comment
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# objdump -d -M intel \
+>   --start-address=0x4013d0 \
+>   --stop-address=0x402031 \
+>   service
+
+service:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004013d0 <.text>:
+  4013d0:       48 8d 3d 53 26 00 00    lea    rdi,[rip+0x2653]        # 403a2a <socket@plt+0x266a>
+  4013d7:       e8 94 ff ff ff          call   401370 <perror@plt>
+  4013dc:       bb 01 00 00 00          mov    ebx,0x1
+  4013e1:       e9 92 01 00 00          jmp    401578 <socket@plt+0x1b8>
+  4013e6:       48 8d 3d 44 26 00 00    lea    rdi,[rip+0x2644]        # 403a31 <socket@plt+0x2671>
+  4013ed:       e8 7e ff ff ff          call   401370 <perror@plt>
+  4013f2:       eb e8                   jmp    4013dc <socket@plt+0x1c>
+  4013f4:       48 8d 3d 3b 26 00 00    lea    rdi,[rip+0x263b]        # 403a36 <socket@plt+0x2676>
+  4013fb:       e8 70 ff ff ff          call   401370 <perror@plt>
+  401400:       eb da                   jmp    4013dc <socket@plt+0x1c>
+  401402:       48 8d 3d 51 26 00 00    lea    rdi,[rip+0x2651]        # 403a5a <socket@plt+0x269a>
+  401409:       e8 62 ff ff ff          call   401370 <perror@plt>
+  40140e:       e9 3d 01 00 00          jmp    401550 <socket@plt+0x190>
+  401413:       66 2e 0f 1f 84 00 00    cs nop WORD PTR [rax+rax*1+0x0]
+  40141a:       00 00 00
+  40141d:       0f 1f 00                nop    DWORD PTR [rax]
+  401420:       f3 0f 1e fa             endbr64
+  401424:       55                      push   rbp
+  401425:       31 c9                   xor    ecx,ecx
+  401427:       ba 02 00 00 00          mov    edx,0x2
+  40142c:       48 89 f5                mov    rbp,rsi
+  40142f:       53                      push   rbx
+  401430:       89 fb                   mov    ebx,edi
+  401432:       31 f6                   xor    esi,esi
+  401434:       48 83 ec 28             sub    rsp,0x28
+  401438:       48 8b 3d c1 3c 00 00    mov    rdi,QWORD PTR [rip+0x3cc1]        # 405100 <stdout@GLIBC_2.2.5>
+  40143f:       e8 fc fe ff ff          call   401340 <setvbuf@plt>
+  401444:       48 8b 3d c5 3c 00 00    mov    rdi,QWORD PTR [rip+0x3cc5]        # 405110 <stdin@GLIBC_2.2.5>
+  40144b:       31 c9                   xor    ecx,ecx
+  40144d:       31 f6                   xor    esi,esi
+  40144f:       ba 02 00 00 00          mov    edx,0x2
+  401454:       e8 e7 fe ff ff          call   401340 <setvbuf@plt>
+  401459:       83 fb 01                cmp    ebx,0x1
+  40145c:       0f 8e 83 01 00 00       jle    4015e5 <socket@plt+0x225>
+  401462:       48 8b 6d 08             mov    rbp,QWORD PTR [rbp+0x8]
+  401466:       48 8d 35 b5 25 00 00    lea    rsi,[rip+0x25b5]        # 403a22 <socket@plt+0x2662>
+  40146d:       48 89 ef                mov    rdi,rbp
+  401470:       e8 4b fe ff ff          call   4012c0 <strcmp@plt>
+  401475:       89 c3                   mov    ebx,eax
+  401477:       85 c0                   test   eax,eax
+  401479:       0f 84 f4 00 00 00       je     401573 <socket@plt+0x1b3>
+  40147f:       ba 0a 00 00 00          mov    edx,0xa
+  401484:       31 f6                   xor    esi,esi
+  401486:       48 89 ef                mov    rdi,rbp
+  401489:       e8 62 fe ff ff          call   4012f0 <strtol@plt>
+  40148e:       89 c3                   mov    ebx,eax
+  401490:       be 01 00 00 00          mov    esi,0x1
+  401495:       bf 11 00 00 00          mov    edi,0x11
+  40149a:       e8 31 fe ff ff          call   4012d0 <signal@plt>
+  40149f:       31 d2                   xor    edx,edx
+  4014a1:       be 01 00 00 00          mov    esi,0x1
+  4014a6:       bf 02 00 00 00          mov    edi,0x2
+  4014ab:       e8 10 ff ff ff          call   4013c0 <socket@plt>
+  4014b0:       89 c5                   mov    ebp,eax
+  4014b2:       85 c0                   test   eax,eax
+  4014b4:       0f 88 16 ff ff ff       js     4013d0 <socket@plt+0x10>
+  4014ba:       ba 02 00 00 00          mov    edx,0x2
+  4014bf:       be 01 00 00 00          mov    esi,0x1
+  4014c4:       89 c7                   mov    edi,eax
+  4014c6:       41 b8 04 00 00 00       mov    r8d,0x4
+  4014cc:       48 8d 4c 24 0c          lea    rcx,[rsp+0xc]
+  4014d1:       c7 44 24 0c 01 00 00    mov    DWORD PTR [rsp+0xc],0x1
+  4014d8:       00
+  4014d9:       e8 72 fd ff ff          call   401250 <setsockopt@plt>
+  4014de:       b8 02 00 00 00          mov    eax,0x2
+  4014e3:       48 8d 74 24 10          lea    rsi,[rsp+0x10]
+  4014e8:       89 ef                   mov    edi,ebp
+  4014ea:       66 89 44 24 10          mov    WORD PTR [rsp+0x10],ax
+  4014ef:       89 d8                   mov    eax,ebx
+  4014f1:       ba 10 00 00 00          mov    edx,0x10
+  4014f6:       66 c1 c0 08             rol    ax,0x8
+  4014fa:       c7 44 24 1c 00 00 00    mov    DWORD PTR [rsp+0x1c],0x0
+  401501:       00
+  401502:       48 c7 44 24 14 00 00    mov    QWORD PTR [rsp+0x14],0x0
+  401509:       00 00
+  40150b:       66 89 44 24 12          mov    WORD PTR [rsp+0x12],ax
+  401510:       e8 3b fe ff ff          call   401350 <bind@plt>
+  401515:       85 c0                   test   eax,eax
+  401517:       0f 88 c9 fe ff ff       js     4013e6 <socket@plt+0x26>
+  40151d:       be 10 00 00 00          mov    esi,0x10
+  401522:       89 ef                   mov    edi,ebp
+  401524:       e8 f7 fd ff ff          call   401320 <listen@plt>
+  401529:       85 c0                   test   eax,eax
+  40152b:       0f 88 c3 fe ff ff       js     4013f4 <socket@plt+0x34>
+  401531:       48 8b 3d e8 3b 00 00    mov    rdi,QWORD PTR [rip+0x3be8]        # 405120 <stderr@GLIBC_2.2.5>
+  401538:       89 d9                   mov    ecx,ebx
+  40153a:       be 02 00 00 00          mov    esi,0x2
+  40153f:       31 c0                   xor    eax,eax
+  401541:       48 8d 15 f5 24 00 00    lea    rdx,[rip+0x24f5]        # 403a3d <socket@plt+0x267d>
+  401548:       e8 53 fe ff ff          call   4013a0 <__fprintf_chk@plt>
+  40154d:       0f 1f 00                nop    DWORD PTR [rax]
+  401550:       31 d2                   xor    edx,edx
+  401552:       31 f6                   xor    esi,esi
+  401554:       89 ef                   mov    edi,ebp
+  401556:       e8 25 fe ff ff          call   401380 <accept@plt>
+  40155b:       89 c3                   mov    ebx,eax
+  40155d:       85 c0                   test   eax,eax
+  40155f:       78 27                   js     401588 <socket@plt+0x1c8>
+  401561:       e8 4a fe ff ff          call   4013b0 <fork@plt>
+  401566:       85 c0                   test   eax,eax
+  401568:       74 36                   je     4015a0 <socket@plt+0x1e0>
+  40156a:       89 df                   mov    edi,ebx
+  40156c:       e8 2f fd ff ff          call   4012a0 <close@plt>
+  401571:       eb dd                   jmp    401550 <socket@plt+0x190>
+  401573:       e8 58 02 00 00          call   4017d0 <socket@plt+0x410>
+  401578:       48 83 c4 28             add    rsp,0x28
+  40157c:       89 d8                   mov    eax,ebx
+  40157e:       5b                      pop    rbx
+  40157f:       5d                      pop    rbp
+  401580:       c3                      ret
+  401581:       0f 1f 80 00 00 00 00    nop    DWORD PTR [rax+0x0]
+  401588:       e8 93 fc ff ff          call   401220 <__errno_location@plt>
+  40158d:       83 38 04                cmp    DWORD PTR [rax],0x4
+  401590:       74 be                   je     401550 <socket@plt+0x190>
+  401592:       e9 6b fe ff ff          jmp    401402 <socket@plt+0x42>
+  401597:       66 0f 1f 84 00 00 00    nop    WORD PTR [rax+rax*1+0x0]
+  40159e:       00 00
+  4015a0:       89 ef                   mov    edi,ebp
+  4015a2:       e8 f9 fc ff ff          call   4012a0 <close@plt>
+  4015a7:       31 f6                   xor    esi,esi
+  4015a9:       89 df                   mov    edi,ebx
+  4015ab:       e8 c0 fc ff ff          call   401270 <dup2@plt>
+  4015b0:       be 01 00 00 00          mov    esi,0x1
+  4015b5:       89 df                   mov    edi,ebx
+  4015b7:       e8 b4 fc ff ff          call   401270 <dup2@plt>
+  4015bc:       be 02 00 00 00          mov    esi,0x2
+  4015c1:       89 df                   mov    edi,ebx
+  4015c3:       e8 a8 fc ff ff          call   401270 <dup2@plt>
+  4015c8:       89 df                   mov    edi,ebx
+  4015ca:       e8 d1 fc ff ff          call   4012a0 <close@plt>
+  4015cf:       bf 78 00 00 00          mov    edi,0x78
+  4015d4:       e8 b7 fc ff ff          call   401290 <alarm@plt>
+  4015d9:       e8 f2 01 00 00          call   4017d0 <socket@plt+0x410>
+  4015de:       31 ff                   xor    edi,edi
+  4015e0:       e8 4b fc ff ff          call   401230 <_exit@plt>
+  4015e5:       bb 39 05 00 00          mov    ebx,0x539
+  4015ea:       e9 a1 fe ff ff          jmp    401490 <socket@plt+0xd0>
+  4015ef:       90                      nop
+  4015f0:       f3 0f 1e fa             endbr64
+  4015f4:       31 ed                   xor    ebp,ebp
+  4015f6:       49 89 d1                mov    r9,rdx
+  4015f9:       5e                      pop    rsi
+  4015fa:       48 89 e2                mov    rdx,rsp
+  4015fd:       48 83 e4 f0             and    rsp,0xfffffffffffffff0
+  401601:       50                      push   rax
+  401602:       54                      push   rsp
+  401603:       45 31 c0                xor    r8d,r8d
+  401606:       31 c9                   xor    ecx,ecx
+  401608:       48 c7 c7 20 14 40 00    mov    rdi,0x401420
+  40160f:       ff 15 c3 39 00 00       call   QWORD PTR [rip+0x39c3]        # 404fd8 <socket@plt+0x3c18>
+  401615:       f4                      hlt
+  401616:       66 2e 0f 1f 84 00 00    cs nop WORD PTR [rax+rax*1+0x0]
+  40161d:       00 00 00
+  401620:       f3 0f 1e fa             endbr64
+  401624:       c3                      ret
+  401625:       66 2e 0f 1f 84 00 00    cs nop WORD PTR [rax+rax*1+0x0]
+  40162c:       00 00 00
+  40162f:       90                      nop
+  401630:       b8 f8 50 40 00          mov    eax,0x4050f8
+  401635:       48 3d f8 50 40 00       cmp    rax,0x4050f8
+  40163b:       74 13                   je     401650 <socket@plt+0x290>
+  40163d:       b8 00 00 00 00          mov    eax,0x0
+  401642:       48 85 c0                test   rax,rax
+  401645:       74 09                   je     401650 <socket@plt+0x290>
+  401647:       bf f8 50 40 00          mov    edi,0x4050f8
+  40164c:       ff e0                   jmp    rax
+  40164e:       66 90                   xchg   ax,ax
+  401650:       c3                      ret
+  401651:       66 66 2e 0f 1f 84 00    data16 cs nop WORD PTR [rax+rax*1+0x0]
+  401658:       00 00 00 00
+  40165c:       0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+  401660:       be f8 50 40 00          mov    esi,0x4050f8
+  401665:       48 81 ee f8 50 40 00    sub    rsi,0x4050f8
+  40166c:       48 89 f0                mov    rax,rsi
+  40166f:       48 c1 ee 3f             shr    rsi,0x3f
+  401673:       48 c1 f8 03             sar    rax,0x3
+  401677:       48 01 c6                add    rsi,rax
+  40167a:       48 d1 fe                sar    rsi,1
+  40167d:       74 11                   je     401690 <socket@plt+0x2d0>
+  40167f:       b8 00 00 00 00          mov    eax,0x0
+  401684:       48 85 c0                test   rax,rax
+  401687:       74 07                   je     401690 <socket@plt+0x2d0>
+  401689:       bf f8 50 40 00          mov    edi,0x4050f8
+  40168e:       ff e0                   jmp    rax
+  401690:       c3                      ret
+  401691:       66 66 2e 0f 1f 84 00    data16 cs nop WORD PTR [rax+rax*1+0x0]
+  401698:       00 00 00 00
+  40169c:       0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+  4016a0:       f3 0f 1e fa             endbr64
+  4016a4:       80 3d 7d 3a 00 00 00    cmp    BYTE PTR [rip+0x3a7d],0x0        # 405128 <stderr@GLIBC_2.2.5+0x8>
+  4016ab:       75 13                   jne    4016c0 <socket@plt+0x300>
+  4016ad:       55                      push   rbp
+  4016ae:       48 89 e5                mov    rbp,rsp
+  4016b1:       e8 7a ff ff ff          call   401630 <socket@plt+0x270>
+  4016b6:       c6 05 6b 3a 00 00 01    mov    BYTE PTR [rip+0x3a6b],0x1        # 405128 <stderr@GLIBC_2.2.5+0x8>
+  4016bd:       5d                      pop    rbp
+  4016be:       c3                      ret
+  4016bf:       90                      nop
+  4016c0:       c3                      ret
+  4016c1:       66 66 2e 0f 1f 84 00    data16 cs nop WORD PTR [rax+rax*1+0x0]
+  4016c8:       00 00 00 00
+  4016cc:       0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+  4016d0:       f3 0f 1e fa             endbr64
+  4016d4:       eb 8a                   jmp    401660 <socket@plt+0x2a0>
+  4016d6:       66 2e 0f 1f 84 00 00    cs nop WORD PTR [rax+rax*1+0x0]
+  4016dd:       00 00 00
+  4016e0:       f3 0f 1e fa             endbr64
+  4016e4:       48 8d 3d 1d 19 00 00    lea    rdi,[rip+0x191d]        # 403008 <socket@plt+0x1c48>
+  4016eb:       e9 50 fb ff ff          jmp    401240 <puts@plt>
+  4016f0:       48 83 ec 08             sub    rsp,0x8
+  4016f4:       48 8b 35 05 3a 00 00    mov    rsi,QWORD PTR [rip+0x3a05]        # 405100 <stdout@GLIBC_2.2.5>
+  4016fb:       e8 80 fb ff ff          call   401280 <fputs@plt>
+  401700:       48 8b 3d f9 39 00 00    mov    rdi,QWORD PTR [rip+0x39f9]        # 405100 <stdout@GLIBC_2.2.5>
+  401707:       48 83 c4 08             add    rsp,0x8
+  40170b:       e9 f0 fb ff ff          jmp    401300 <fflush@plt>
+  401710:       48 81 ec d8 00 00 00    sub    rsp,0xd8
+  401717:       48 89 74 24 28          mov    QWORD PTR [rsp+0x28],rsi
+  40171c:       48 89 54 24 30          mov    QWORD PTR [rsp+0x30],rdx
+  401721:       48 89 4c 24 38          mov    QWORD PTR [rsp+0x38],rcx
+  401726:       4c 89 44 24 40          mov    QWORD PTR [rsp+0x40],r8
+  40172b:       4c 89 4c 24 48          mov    QWORD PTR [rsp+0x48],r9
+  401730:       84 c0                   test   al,al
+  401732:       74 37                   je     40176b <socket@plt+0x3ab>
+  401734:       0f 29 44 24 50          movaps XMMWORD PTR [rsp+0x50],xmm0
+  401739:       0f 29 4c 24 60          movaps XMMWORD PTR [rsp+0x60],xmm1
+  40173e:       0f 29 54 24 70          movaps XMMWORD PTR [rsp+0x70],xmm2
+  401743:       0f 29 9c 24 80 00 00    movaps XMMWORD PTR [rsp+0x80],xmm3
+  40174a:       00
+  40174b:       0f 29 a4 24 90 00 00    movaps XMMWORD PTR [rsp+0x90],xmm4
+  401752:       00
+  401753:       0f 29 ac 24 a0 00 00    movaps XMMWORD PTR [rsp+0xa0],xmm5
+  40175a:       00
+  40175b:       0f 29 b4 24 b0 00 00    movaps XMMWORD PTR [rsp+0xb0],xmm6
+  401762:       00
+  401763:       0f 29 bc 24 c0 00 00    movaps XMMWORD PTR [rsp+0xc0],xmm7
+  40176a:       00
+  40176b:       48 8d 84 24 e0 00 00    lea    rax,[rsp+0xe0]
+  401772:       00
+  401773:       48 89 fa                mov    rdx,rdi
+  401776:       48 8b 3d 83 39 00 00    mov    rdi,QWORD PTR [rip+0x3983]        # 405100 <stdout@GLIBC_2.2.5>
+  40177d:       48 8d 4c 24 08          lea    rcx,[rsp+0x8]
+  401782:       48 89 44 24 10          mov    QWORD PTR [rsp+0x10],rax
+  401787:       be 02 00 00 00          mov    esi,0x2
+  40178c:       48 8d 44 24 20          lea    rax,[rsp+0x20]
+  401791:       c7 44 24 08 08 00 00    mov    DWORD PTR [rsp+0x8],0x8
+  401798:       00
+  401799:       c7 44 24 0c 30 00 00    mov    DWORD PTR [rsp+0xc],0x30
+  4017a0:       00
+  4017a1:       48 89 44 24 18          mov    QWORD PTR [rsp+0x18],rax
+  4017a6:       e8 65 fa ff ff          call   401210 <__vfprintf_chk@plt>
+  4017ab:       48 8b 3d 4e 39 00 00    mov    rdi,QWORD PTR [rip+0x394e]        # 405100 <stdout@GLIBC_2.2.5>
+  4017b2:       e8 49 fb ff ff          call   401300 <fflush@plt>
+  4017b7:       48 81 c4 d8 00 00 00    add    rsp,0xd8
+  4017be:       c3                      ret
+  4017bf:       90                      nop
+  4017c0:       48 8b 15 49 39 00 00    mov    rdx,QWORD PTR [rip+0x3949]        # 405110 <stdin@GLIBC_2.2.5>
+  4017c7:       e9 e4 fa ff ff          jmp    4012b0 <fgets@plt>
+  4017cc:       0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+  4017d0:       41 57                   push   r15
+  4017d2:       31 c0                   xor    eax,eax
+  4017d4:       b9 3b 01 00 00          mov    ecx,0x13b
+  4017d9:       41 56                   push   r14
+  4017db:       41 55                   push   r13
+  4017dd:       41 54                   push   r12
+  4017df:       4c 8d 25 7a 39 00 00    lea    r12,[rip+0x397a]        # 405160 <stderr@GLIBC_2.2.5+0x40>
+  4017e6:       55                      push   rbp
+  4017e7:       4c 89 e7                mov    rdi,r12
+  4017ea:       48 8d 2d 5f 1a 00 00    lea    rbp,[rip+0x1a5f]        # 403250 <socket@plt+0x1e90>
+  4017f1:       53                      push   rbx
+  4017f2:       48 81 ec b8 00 00 00    sub    rsp,0xb8
+  4017f9:       c7 05 3d 39 00 00 00    mov    DWORD PTR [rip+0x393d],0x0        # 405140 <stderr@GLIBC_2.2.5+0x20>
+  401800:       00 00 00
+  401803:       f3 48 ab                rep stos QWORD PTR [rdi],rax
+  401806:       48 8d 05 d3 fe ff ff    lea    rax,[rip+0xfffffffffffffed3]        # 4016e0 <socket@plt+0x320>
+  40180d:       48 8d 3d 94 18 00 00    lea    rdi,[rip+0x1894]        # 4030a8 <socket@plt+0x1ce8>
+  401814:       48 89 05 15 43 00 00    mov    QWORD PTR [rip+0x4315],rax        # 405b30 <stderr@GLIBC_2.2.5+0xa10>
+  40181b:       48 8d 5c 24 40          lea    rbx,[rsp+0x40]
+  401820:       e8 cb fe ff ff          call   4016f0 <socket@plt+0x330>
+  401825:       48 8b 0d d4 38 00 00    mov    rcx,QWORD PTR [rip+0x38d4]        # 405100 <stdout@GLIBC_2.2.5>
+  40182c:       ba af 00 00 00          mov    edx,0xaf
+  401831:       be 01 00 00 00          mov    esi,0x1
+  401836:       48 89 ef                mov    rdi,rbp
+  401839:       e8 52 fb ff ff          call   401390 <fwrite@plt>
+  40183e:       48 8b 3d bb 38 00 00    mov    rdi,QWORD PTR [rip+0x38bb]        # 405100 <stdout@GLIBC_2.2.5>
+  401845:       e8 b6 fa ff ff          call   401300 <fflush@plt>
+  40184a:       48 8b 15 bf 38 00 00    mov    rdx,QWORD PTR [rip+0x38bf]        # 405110 <stdin@GLIBC_2.2.5>
+  401851:       be 10 00 00 00          mov    esi,0x10
+  401856:       48 89 df                mov    rdi,rbx
+  401859:       e8 52 fa ff ff          call   4012b0 <fgets@plt>
+  40185e:       48 85 c0                test   rax,rax
+  401861:       0f 84 de 01 00 00       je     401a45 <socket@plt+0x685>
+  401867:       31 f6                   xor    esi,esi
+  401869:       ba 0a 00 00 00          mov    edx,0xa
+  40186e:       48 89 df                mov    rdi,rbx
+  401871:       e8 7a fa ff ff          call   4012f0 <strtol@plt>
+  401876:       83 f8 03                cmp    eax,0x3
+  401879:       0f 84 e1 01 00 00       je     401a60 <socket@plt+0x6a0>
+  40187f:       0f 8f ab 01 00 00       jg     401a30 <socket@plt+0x670>
+  401885:       83 f8 01                cmp    eax,0x1
+  401888:       0f 84 0a 03 00 00       je     401b98 <socket@plt+0x7d8>
+  40188e:       83 f8 02                cmp    eax,0x2
+  401891:       0f 85 e9 02 00 00       jne    401b80 <socket@plt+0x7c0>
+  401897:       ba 7d 00 00 00          mov    edx,0x7d
+  40189c:       48 8b 0d 5d 38 00 00    mov    rcx,QWORD PTR [rip+0x385d]        # 405100 <stdout@GLIBC_2.2.5>
+  4018a3:       be 01 00 00 00          mov    esi,0x1
+  4018a8:       48 8d 3d b1 1b 00 00    lea    rdi,[rip+0x1bb1]        # 403460 <socket@plt+0x20a0>
+  4018af:       4c 8d 6c 24 70          lea    r13,[rsp+0x70]
+  4018b4:       e8 d7 fa ff ff          call   401390 <fwrite@plt>
+  4018b9:       48 8b 3d 40 38 00 00    mov    rdi,QWORD PTR [rip+0x3840]        # 405100 <stdout@GLIBC_2.2.5>
+  4018c0:       e8 3b fa ff ff          call   401300 <fflush@plt>
+  4018c5:       48 8b 15 44 38 00 00    mov    rdx,QWORD PTR [rip+0x3844]        # 405110 <stdin@GLIBC_2.2.5>
+  4018cc:       be 40 00 00 00          mov    esi,0x40
+  4018d1:       4c 89 ef                mov    rdi,r13
+  4018d4:       e8 d7 f9 ff ff          call   4012b0 <fgets@plt>
+  4018d9:       48 85 c0                test   rax,rax
+  4018dc:       0f 84 67 04 00 00       je     401d49 <socket@plt+0x989>
+  4018e2:       ba 0a 00 00 00          mov    edx,0xa
+  4018e7:       31 f6                   xor    esi,esi
+  4018e9:       4c 89 ef                mov    rdi,r13
+  4018ec:       e8 ff f9 ff ff          call   4012f0 <strtol@plt>
+  4018f1:       49 89 c6                mov    r14,rax
+  4018f4:       83 f8 3c                cmp    eax,0x3c
+  4018f7:       0f 87 4c 04 00 00       ja     401d49 <socket@plt+0x989>
+  4018fd:       45 31 ff                xor    r15d,r15d
+  401900:       89 44 24 10             mov    DWORD PTR [rsp+0x10],eax
+  401904:       48 8d 7c 24 50          lea    rdi,[rsp+0x50]
+  401909:       b9 08 00 00 00          mov    ecx,0x8
+  40190e:       44 89 f8                mov    eax,r15d
+  401911:       48 89 7c 24 08          mov    QWORD PTR [rsp+0x8],rdi
+  401916:       ba 53 00 00 00          mov    edx,0x53
+  40191b:       be 01 00 00 00          mov    esi,0x1
+  401920:       f3 ab                   rep stos DWORD PTR [rdi],eax
+  401922:       48 8b 0d d7 37 00 00    mov    rcx,QWORD PTR [rip+0x37d7]        # 405100 <stdout@GLIBC_2.2.5>
+  401929:       48 8d 3d 38 1c 00 00    lea    rdi,[rip+0x1c38]        # 403568 <socket@plt+0x21a8>
+  401930:       e8 5b fa ff ff          call   401390 <fwrite@plt>
+  401935:       48 8b 3d c4 37 00 00    mov    rdi,QWORD PTR [rip+0x37c4]        # 405100 <stdout@GLIBC_2.2.5>
+  40193c:       e8 bf f9 ff ff          call   401300 <fflush@plt>
+  401941:       48 8b 7c 24 08          mov    rdi,QWORD PTR [rsp+0x8]
+  401946:       be 20 00 00 00          mov    esi,0x20
+  40194b:       e8 70 fe ff ff          call   4017c0 <socket@plt+0x400>
+  401950:       4d 63 d6                movsxd r10,r14d
+  401953:       b8 d8 09 00 00          mov    eax,0x9d8
+  401958:       4d 6b d2 68             imul   r10,r10,0x68
+  40195c:       49 39 c2                cmp    r10,rax
+  40195f:       4f 8d 1c 14             lea    r11,[r12+r10*1]
+  401963:       49 0f 43 c2             cmovae rax,r10
+  401967:       49 89 c1                mov    r9,rax
+  40196a:       4d 29 d1                sub    r9,r10
+  40196d:       41 83 fe 17             cmp    r14d,0x17
+  401971:       0f 8e 54 04 00 00       jle    401dcb <socket@plt+0xa0b>
+  401977:       4c 8b 2d 82 37 00 00    mov    r13,QWORD PTR [rip+0x3782]        # 405100 <stdout@GLIBC_2.2.5>
+  40197e:       41 83 fe 18             cmp    r14d,0x18
+  401982:       0f 85 19 04 00 00       jne    401da1 <socket@plt+0x9e1>
+  401988:       b8 d8 09 00 00          mov    eax,0x9d8
+  40198d:       48 8b 74 24 08          mov    rsi,QWORD PTR [rsp+0x8]
+  401992:       4c 89 df                mov    rdi,r11
+  401995:       4c 89 5c 24 08          mov    QWORD PTR [rsp+0x8],r11
+  40199a:       49 39 c1                cmp    r9,rax
+  40199d:       49 0f 43 c1             cmovae rax,r9
+  4019a1:       48 8d 50 e8             lea    rdx,[rax-0x18]
+  4019a5:       48 39 c2                cmp    rdx,rax
+  4019a8:       48 0f 42 d0             cmovb  rdx,rax
+  4019ac:       49 29 c1                sub    r9,rax
+  4019af:       4a 8d 0c 0a             lea    rcx,[rdx+r9*1]
+  4019b3:       ba 18 00 00 00          mov    edx,0x18
+  4019b8:       e8 23 f9 ff ff          call   4012e0 <__memcpy_chk@plt>
+  4019bd:       4c 89 e9                mov    rcx,r13
+  4019c0:       ba 66 00 00 00          mov    edx,0x66
+  4019c5:       be 01 00 00 00          mov    esi,0x1
+  4019ca:       48 8d 3d 37 1c 00 00    lea    rdi,[rip+0x1c37]        # 403608 <socket@plt+0x2248>
+  4019d1:       e8 ba f9 ff ff          call   401390 <fwrite@plt>
+  4019d6:       48 8b 3d 23 37 00 00    mov    rdi,QWORD PTR [rip+0x3723]        # 405100 <stdout@GLIBC_2.2.5>
+  4019dd:       e8 1e f9 ff ff          call   401300 <fflush@plt>
+  4019e2:       4c 8b 5c 24 08          mov    r11,QWORD PTR [rsp+0x8]
+  4019e7:       f3 41 0f 6f 03          movdqu xmm0,XMMWORD PTR [r11]
+  4019ec:       b9 9f ff ff ff          mov    ecx,0xffffff9f
+  4019f1:       44 89 f0                mov    eax,r14d
+  4019f4:       8b 74 24 10             mov    esi,DWORD PTR [rsp+0x10]
+  4019f8:       0f af c1                imul   eax,ecx
+  4019fb:       48 8d 3d de 1c 00 00    lea    rdi,[rip+0x1cde]        # 4036e0 <socket@plt+0x2320>
+  401a02:       66 0f 6f c8             movdqa xmm1,xmm0
+  401a06:       66 0f 73 d9 08          psrldq xmm1,0x8
+  401a0b:       66 0f fc c1             paddb  xmm0,xmm1
+  401a0f:       66 0f ef c9             pxor   xmm1,xmm1
+  401a13:       66 0f f6 c1             psadbw xmm0,xmm1
+  401a17:       66 0f 7e c2             movd   edx,xmm0
+  401a1b:       01 c2                   add    edx,eax
+  401a1d:       31 c0                   xor    eax,eax
+  401a1f:       0f b6 d2                movzx  edx,dl
+  401a22:       e8 e9 fc ff ff          call   401710 <socket@plt+0x350>
+  401a27:       e9 f9 fd ff ff          jmp    401825 <socket@plt+0x465>
+  401a2c:       0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+  401a30:       83 f8 04                cmp    eax,0x4
+  401a33:       0f 85 47 01 00 00       jne    401b80 <socket@plt+0x7c0>
+  401a39:       48 8d 3d e0 1e 00 00    lea    rdi,[rip+0x1ee0]        # 403920 <socket@plt+0x2560>
+  401a40:       e8 ab fc ff ff          call   4016f0 <socket@plt+0x330>
+  401a45:       48 81 c4 b8 00 00 00    add    rsp,0xb8
+  401a4c:       5b                      pop    rbx
+  401a4d:       5d                      pop    rbp
+  401a4e:       41 5c                   pop    r12
+  401a50:       41 5d                   pop    r13
+  401a52:       41 5e                   pop    r14
+  401a54:       41 5f                   pop    r15
+  401a56:       c3                      ret
+  401a57:       66 0f 1f 84 00 00 00    nop    WORD PTR [rax+rax*1+0x0]
+  401a5e:       00 00
+  401a60:       ba 38 00 00 00          mov    edx,0x38
+  401a65:       48 8b 0d 94 36 00 00    mov    rcx,QWORD PTR [rip+0x3694]        # 405100 <stdout@GLIBC_2.2.5>
+  401a6c:       be 01 00 00 00          mov    esi,0x1
+  401a71:       48 8d 3d b8 1c 00 00    lea    rdi,[rip+0x1cb8]        # 403730 <socket@plt+0x2370>
+  401a78:       4c 8d 6c 24 70          lea    r13,[rsp+0x70]
+  401a7d:       e8 0e f9 ff ff          call   401390 <fwrite@plt>
+  401a82:       48 8b 3d 77 36 00 00    mov    rdi,QWORD PTR [rip+0x3677]        # 405100 <stdout@GLIBC_2.2.5>
+  401a89:       e8 72 f8 ff ff          call   401300 <fflush@plt>
+  401a8e:       48 8b 15 7b 36 00 00    mov    rdx,QWORD PTR [rip+0x367b]        # 405110 <stdin@GLIBC_2.2.5>
+  401a95:       be 20 00 00 00          mov    esi,0x20
+  401a9a:       4c 89 ef                mov    rdi,r13
+  401a9d:       e8 0e f8 ff ff          call   4012b0 <fgets@plt>
+  401aa2:       48 85 c0                test   rax,rax
+  401aa5:       0f 84 7a fd ff ff       je     401825 <socket@plt+0x465>
+  401aab:       31 c0                   xor    eax,eax
+  401aad:       4c 8d 7c 24 50          lea    r15,[rsp+0x50]
+  401ab2:       4c 8d 74 24 3c          lea    r14,[rsp+0x3c]
+  401ab7:       4c 89 ef                mov    rdi,r13
+  401aba:       89 44 24 3c             mov    DWORD PTR [rsp+0x3c],eax
+  401abe:       4c 89 f9                mov    rcx,r15
+  401ac1:       4c 89 f2                mov    rdx,r14
+  401ac4:       48 8d 35 32 1f 00 00    lea    rsi,[rip+0x1f32]        # 4039fd <socket@plt+0x263d>
+  401acb:       89 44 24 50             mov    DWORD PTR [rsp+0x50],eax
+  401acf:       31 c0                   xor    eax,eax
+  401ad1:       e8 3a f8 ff ff          call   401310 <__isoc99_sscanf@plt>
+  401ad6:       83 f8 02                cmp    eax,0x2
+  401ad9:       0f 85 1c 02 00 00       jne    401cfb <socket@plt+0x93b>
+  401adf:       8b 44 24 3c             mov    eax,DWORD PTR [rsp+0x3c]
+  401ae3:       8b 4c 24 50             mov    ecx,DWORD PTR [rsp+0x50]
+  401ae7:       83 f8 18                cmp    eax,0x18
+  401aea:       0f 84 db 03 00 00       je     401ecb <socket@plt+0xb0b>
+  401af0:       83 f8 17                cmp    eax,0x17
+  401af3:       0f 87 69 04 00 00       ja     401f62 <socket@plt+0xba2>
+  401af9:       4c 63 e8                movsxd r13,eax
+  401afc:       4d 6b ed 68             imul   r13,r13,0x68
+  401b00:       4d 01 e5                add    r13,r12
+  401b03:       49 83 7d 60 01          cmp    QWORD PTR [r13+0x60],0x1
+  401b08:       0f 85 8f 03 00 00       jne    401e9d <socket@plt+0xadd>
+  401b0e:       89 c6                   mov    esi,eax
+  401b10:       41 b8 9f ff ff ff       mov    r8d,0xffffff9f
+  401b16:       66 0f ef c9             pxor   xmm1,xmm1
+  401b1a:       48 6b f6 68             imul   rsi,rsi,0x68
+  401b1e:       41 0f af c0             imul   eax,r8d
+  401b22:       49 8d 3c 34             lea    rdi,[r12+rsi*1]
+  401b26:       f3 0f 6f 07             movdqu xmm0,XMMWORD PTR [rdi]
+  401b2a:       f3 0f 6f 17             movdqu xmm2,XMMWORD PTR [rdi]
+  401b2e:       66 0f 73 d8 08          psrldq xmm0,0x8
+  401b33:       66 0f fc c2             paddb  xmm0,xmm2
+  401b37:       66 0f f6 c1             psadbw xmm0,xmm1
+  401b3b:       66 0f 7e c2             movd   edx,xmm0
+  401b3f:       01 d0                   add    eax,edx
+  401b41:       38 c1                   cmp    cl,al
+  401b43:       0f 84 ec 03 00 00       je     401f35 <socket@plt+0xb75>
+  401b49:       48 8b 0d b0 35 00 00    mov    rcx,QWORD PTR [rip+0x35b0]        # 405100 <stdout@GLIBC_2.2.5>
+  401b50:       ba 21 00 00 00          mov    edx,0x21
+  401b55:       be 01 00 00 00          mov    esi,0x1
+  401b5a:       48 8d 3d 4f 1c 00 00    lea    rdi,[rip+0x1c4f]        # 4037b0 <socket@plt+0x23f0>
+  401b61:       e8 2a f8 ff ff          call   401390 <fwrite@plt>
+  401b66:       48 8b 3d 93 35 00 00    mov    rdi,QWORD PTR [rip+0x3593]        # 405100 <stdout@GLIBC_2.2.5>
+  401b6d:       e8 8e f7 ff ff          call   401300 <fflush@plt>
+  401b72:       e9 ae fc ff ff          jmp    401825 <socket@plt+0x465>
+  401b77:       66 0f 1f 84 00 00 00    nop    WORD PTR [rax+rax*1+0x0]
+  401b7e:       00 00
+  401b80:       48 8d 3d d1 1d 00 00    lea    rdi,[rip+0x1dd1]        # 403958 <socket@plt+0x2598>
+  401b87:       e8 64 fb ff ff          call   4016f0 <socket@plt+0x330>
+  401b8c:       e9 94 fc ff ff          jmp    401825 <socket@plt+0x465>
+  401b91:       0f 1f 80 00 00 00 00    nop    DWORD PTR [rax+0x0]
+  401b98:       44 8b 2d a1 35 00 00    mov    r13d,DWORD PTR [rip+0x35a1]        # 405140 <stderr@GLIBC_2.2.5+0x20>
+  401b9f:       48 8b 15 5a 35 00 00    mov    rdx,QWORD PTR [rip+0x355a]        # 405100 <stdout@GLIBC_2.2.5>
+  401ba6:       41 83 fd 17             cmp    r13d,0x17
+  401baa:       0f 8f c7 01 00 00       jg     401d77 <socket@plt+0x9b7>
+  401bb0:       4c 8d 7c 24 50          lea    r15,[rsp+0x50]
+  401bb5:       41 8d 45 01             lea    eax,[r13+0x1]
+  401bb9:       b9 08 00 00 00          mov    ecx,0x8
+  401bbe:       be 01 00 00 00          mov    esi,0x1
+  401bc3:       4c 8d 74 24 70          lea    r14,[rsp+0x70]
+  401bc8:       89 05 72 35 00 00       mov    DWORD PTR [rip+0x3572],eax        # 405140 <stderr@GLIBC_2.2.5+0x20>
+  401bce:       4c 89 ff                mov    rdi,r15
+  401bd1:       31 c0                   xor    eax,eax
+  401bd3:       f3 ab                   rep stos DWORD PTR [rdi],eax
+  401bd5:       4c 89 f7                mov    rdi,r14
+  401bd8:       b9 10 00 00 00          mov    ecx,0x10
+  401bdd:       f3 ab                   rep stos DWORD PTR [rdi],eax
+  401bdf:       48 89 d1                mov    rcx,rdx
+  401be2:       48 8d 3d 87 17 00 00    lea    rdi,[rip+0x1787]        # 403370 <socket@plt+0x1fb0>
+  401be9:       ba 39 00 00 00          mov    edx,0x39
+  401bee:       e8 9d f7 ff ff          call   401390 <fwrite@plt>
+  401bf3:       48 8b 3d 06 35 00 00    mov    rdi,QWORD PTR [rip+0x3506]        # 405100 <stdout@GLIBC_2.2.5>
+  401bfa:       e8 01 f7 ff ff          call   401300 <fflush@plt>
+  401bff:       4c 89 ff                mov    rdi,r15
+  401c02:       be 20 00 00 00          mov    esi,0x20
+  401c07:       e8 b4 fb ff ff          call   4017c0 <socket@plt+0x400>
+  401c0c:       ba 44 00 00 00          mov    edx,0x44
+  401c11:       48 8b 0d e8 34 00 00    mov    rcx,QWORD PTR [rip+0x34e8]        # 405100 <stdout@GLIBC_2.2.5>
+  401c18:       be 01 00 00 00          mov    esi,0x1
+  401c1d:       48 8d 3d 8c 17 00 00    lea    rdi,[rip+0x178c]        # 4033b0 <socket@plt+0x1ff0>
+  401c24:       e8 67 f7 ff ff          call   401390 <fwrite@plt>
+  401c29:       48 8b 3d d0 34 00 00    mov    rdi,QWORD PTR [rip+0x34d0]        # 405100 <stdout@GLIBC_2.2.5>
+  401c30:       e8 cb f6 ff ff          call   401300 <fflush@plt>
+  401c35:       4c 89 f7                mov    rdi,r14
+  401c38:       be 40 00 00 00          mov    esi,0x40
+  401c3d:       e8 7e fb ff ff          call   4017c0 <socket@plt+0x400>
+  401c42:       4d 63 c5                movsxd r8,r13d
+  401c45:       b8 d8 09 00 00          mov    eax,0x9d8
+  401c4a:       4c 89 fe                mov    rsi,r15
+  401c4d:       4d 6b c0 68             imul   r8,r8,0x68
+  401c51:       ba 20 00 00 00          mov    edx,0x20
+  401c56:       49 39 c0                cmp    r8,rax
+  401c59:       4f 8d 0c 04             lea    r9,[r12+r8*1]
+  401c5d:       4c 89 44 24 10          mov    QWORD PTR [rsp+0x10],r8
+  401c62:       49 0f 43 c0             cmovae rax,r8
+  401c66:       4c 89 cf                mov    rdi,r9
+  401c69:       4c 89 4c 24 08          mov    QWORD PTR [rsp+0x8],r9
+  401c6e:       48 89 c1                mov    rcx,rax
+  401c71:       4c 29 c1                sub    rcx,r8
+  401c74:       e8 67 f6 ff ff          call   4012e0 <__memcpy_chk@plt>
+  401c79:       4c 8b 44 24 10          mov    r8,QWORD PTR [rsp+0x10]
+  401c7e:       b8 d8 09 00 00          mov    eax,0x9d8
+  401c83:       4c 89 f6                mov    rsi,r14
+  401c86:       48 c7 c1 e0 ff ff ff    mov    rcx,0xffffffffffffffe0
+  401c8d:       ba 40 00 00 00          mov    edx,0x40
+  401c92:       49 8d 78 20             lea    rdi,[r8+0x20]
+  401c96:       4c 29 c1                sub    rcx,r8
+  401c99:       48 39 c7                cmp    rdi,rax
+  401c9c:       48 0f 43 c7             cmovae rax,rdi
+  401ca0:       4c 01 e7                add    rdi,r12
+  401ca3:       48 01 c1                add    rcx,rax
+  401ca6:       e8 35 f6 ff ff          call   4012e0 <__memcpy_chk@plt>
+  401cab:       4c 8b 4c 24 08          mov    r9,QWORD PTR [rsp+0x8]
+  401cb0:       41 0f b6 f5             movzx  esi,r13b
+  401cb4:       b8 9f ff ff ff          mov    eax,0xffffff9f
+  401cb9:       41 0f af c5             imul   eax,r13d
+  401cbd:       48 8d 3d 34 17 00 00    lea    rdi,[rip+0x1734]        # 4033f8 <socket@plt+0x2038>
+  401cc4:       f3 41 0f 6f 01          movdqu xmm0,XMMWORD PTR [r9]
+  401cc9:       49 c7 41 60 01 00 00    mov    QWORD PTR [r9+0x60],0x1
+  401cd0:       00
+  401cd1:       66 0f 6f c8             movdqa xmm1,xmm0
+  401cd5:       66 0f 73 d9 08          psrldq xmm1,0x8
+  401cda:       66 0f fc c1             paddb  xmm0,xmm1
+  401cde:       66 0f ef c9             pxor   xmm1,xmm1
+  401ce2:       66 0f f6 c1             psadbw xmm0,xmm1
+  401ce6:       66 0f 7e c2             movd   edx,xmm0
+  401cea:       01 c2                   add    edx,eax
+  401cec:       31 c0                   xor    eax,eax
+  401cee:       0f b6 d2                movzx  edx,dl
+  401cf1:       e8 1a fa ff ff          call   401710 <socket@plt+0x350>
+  401cf6:       e9 2a fb ff ff          jmp    401825 <socket@plt+0x465>
+  401cfb:       31 c0                   xor    eax,eax
+  401cfd:       4c 89 f9                mov    rcx,r15
+  401d00:       4c 89 f2                mov    rdx,r14
+  401d03:       4c 89 ef                mov    rdi,r13
+  401d06:       48 8d 35 fb 1c 00 00    lea    rsi,[rip+0x1cfb]        # 403a08 <socket@plt+0x2648>
+  401d0d:       e8 fe f5 ff ff          call   401310 <__isoc99_sscanf@plt>
+  401d12:       83 f8 02                cmp    eax,0x2
+  401d15:       0f 84 c4 fd ff ff       je     401adf <socket@plt+0x71f>
+  401d1b:       48 8b 0d de 33 00 00    mov    rcx,QWORD PTR [rip+0x33de]        # 405100 <stdout@GLIBC_2.2.5>
+  401d22:       ba 3a 00 00 00          mov    edx,0x3a
+  401d27:       be 01 00 00 00          mov    esi,0x1
+  401d2c:       48 8d 3d 3d 1a 00 00    lea    rdi,[rip+0x1a3d]        # 403770 <socket@plt+0x23b0>
+  401d33:       e8 58 f6 ff ff          call   401390 <fwrite@plt>
+  401d38:       48 8b 3d c1 33 00 00    mov    rdi,QWORD PTR [rip+0x33c1]        # 405100 <stdout@GLIBC_2.2.5>
+  401d3f:       e8 bc f5 ff ff          call   401300 <fflush@plt>
+  401d44:       e9 dc fa ff ff          jmp    401825 <socket@plt+0x465>
+  401d49:       48 8b 0d b0 33 00 00    mov    rcx,QWORD PTR [rip+0x33b0]        # 405100 <stdout@GLIBC_2.2.5>
+  401d50:       ba 80 00 00 00          mov    edx,0x80
+  401d55:       be 01 00 00 00          mov    esi,0x1
+  401d5a:       48 8d 3d 7f 17 00 00    lea    rdi,[rip+0x177f]        # 4034e0 <socket@plt+0x2120>
+  401d61:       e8 2a f6 ff ff          call   401390 <fwrite@plt>
+  401d66:       48 8b 3d 93 33 00 00    mov    rdi,QWORD PTR [rip+0x3393]        # 405100 <stdout@GLIBC_2.2.5>
+  401d6d:       e8 8e f5 ff ff          call   401300 <fflush@plt>
+  401d72:       e9 ae fa ff ff          jmp    401825 <socket@plt+0x465>
+  401d77:       48 89 d1                mov    rcx,rdx
+  401d7a:       be 01 00 00 00          mov    esi,0x1
+  401d7f:       ba 6c 00 00 00          mov    edx,0x6c
+  401d84:       48 8d 3d 75 15 00 00    lea    rdi,[rip+0x1575]        # 403300 <socket@plt+0x1f40>
+  401d8b:       e8 00 f6 ff ff          call   401390 <fwrite@plt>
+  401d90:       48 8b 3d 69 33 00 00    mov    rdi,QWORD PTR [rip+0x3369]        # 405100 <stdout@GLIBC_2.2.5>
+  401d97:       e8 64 f5 ff ff          call   401300 <fflush@plt>
+  401d9c:       e9 84 fa ff ff          jmp    401825 <socket@plt+0x465>
+  401da1:       4c 89 e9                mov    rcx,r13
+  401da4:       ba 6d 00 00 00          mov    edx,0x6d
+  401da9:       be 01 00 00 00          mov    esi,0x1
+  401dae:       48 8d 3d bb 18 00 00    lea    rdi,[rip+0x18bb]        # 403670 <socket@plt+0x22b0>
+  401db5:       e8 d6 f5 ff ff          call   401390 <fwrite@plt>
+  401dba:       48 8b 3d 3f 33 00 00    mov    rdi,QWORD PTR [rip+0x333f]        # 405100 <stdout@GLIBC_2.2.5>
+  401dc1:       e8 3a f5 ff ff          call   401300 <fflush@plt>
+  401dc6:       e9 5a fa ff ff          jmp    401825 <socket@plt+0x465>
+  401dcb:       44 89 f8                mov    eax,r15d
+  401dce:       b9 10 00 00 00          mov    ecx,0x10
+  401dd3:       4c 89 ef                mov    rdi,r13
+  401dd6:       ba 43 00 00 00          mov    edx,0x43
+  401ddb:       f3 ab                   rep stos DWORD PTR [rdi],eax
+  401ddd:       be 01 00 00 00          mov    esi,0x1
+  401de2:       4c 89 5c 24 20          mov    QWORD PTR [rsp+0x20],r11
+  401de7:       48 8b 0d 12 33 00 00    mov    rcx,QWORD PTR [rip+0x3312]        # 405100 <stdout@GLIBC_2.2.5>
+  401dee:       48 8d 3d cb 17 00 00    lea    rdi,[rip+0x17cb]        # 4035c0 <socket@plt+0x2200>
+  401df5:       4c 89 4c 24 28          mov    QWORD PTR [rsp+0x28],r9
+  401dfa:       4c 89 54 24 18          mov    QWORD PTR [rsp+0x18],r10
+  401dff:       e8 8c f5 ff ff          call   401390 <fwrite@plt>
+  401e04:       48 8b 3d f5 32 00 00    mov    rdi,QWORD PTR [rip+0x32f5]        # 405100 <stdout@GLIBC_2.2.5>
+  401e0b:       e8 f0 f4 ff ff          call   401300 <fflush@plt>
+  401e10:       be 40 00 00 00          mov    esi,0x40
+  401e15:       4c 89 ef                mov    rdi,r13
+  401e18:       e8 a3 f9 ff ff          call   4017c0 <socket@plt+0x400>
+  401e1d:       4c 8b 4c 24 28          mov    r9,QWORD PTR [rsp+0x28]
+  401e22:       ba d8 09 00 00          mov    edx,0x9d8
+  401e27:       4c 8b 54 24 18          mov    r10,QWORD PTR [rsp+0x18]
+  401e2c:       48 8b 74 24 08          mov    rsi,QWORD PTR [rsp+0x8]
+  401e31:       48 8b 7c 24 20          mov    rdi,QWORD PTR [rsp+0x20]
+  401e36:       49 39 d1                cmp    r9,rdx
+  401e39:       49 0f 43 d1             cmovae rdx,r9
+  401e3d:       4d 8d bc 12 28 f6 ff    lea    r15,[r10+rdx*1-0x9d8]
+  401e44:       ff
+  401e45:       49 39 d7                cmp    r15,rdx
+  401e48:       4c 0f 42 fa             cmovb  r15,rdx
+  401e4c:       49 29 d1                sub    r9,rdx
+  401e4f:       ba 20 00 00 00          mov    edx,0x20
+  401e54:       4d 01 cf                add    r15,r9
+  401e57:       4c 89 f9                mov    rcx,r15
+  401e5a:       e8 81 f4 ff ff          call   4012e0 <__memcpy_chk@plt>
+  401e5f:       ba 40 00 00 00          mov    edx,0x40
+  401e64:       4c 89 ee                mov    rsi,r13
+  401e67:       49 89 c3                mov    r11,rax
+  401e6a:       b8 20 00 00 00          mov    eax,0x20
+  401e6f:       49 39 c7                cmp    r15,rax
+  401e72:       49 8d 7b 20             lea    rdi,[r11+0x20]
+  401e76:       4c 89 5c 24 08          mov    QWORD PTR [rsp+0x8],r11
+  401e7b:       49 0f 43 c7             cmovae rax,r15
+  401e7f:       48 89 c1                mov    rcx,rax
+  401e82:       48 83 e9 20             sub    rcx,0x20
+  401e86:       e8 55 f4 ff ff          call   4012e0 <__memcpy_chk@plt>
+  401e8b:       4c 8b 5c 24 08          mov    r11,QWORD PTR [rsp+0x8]
+  401e90:       49 c7 43 60 01 00 00    mov    QWORD PTR [r11+0x60],0x1
+  401e97:       00
+  401e98:       e9 4a fb ff ff          jmp    4019e7 <socket@plt+0x627>
+  401e9d:       48 8b 0d 5c 32 00 00    mov    rcx,QWORD PTR [rip+0x325c]        # 405100 <stdout@GLIBC_2.2.5>
+  401ea4:       ba 4e 00 00 00          mov    edx,0x4e
+  401ea9:       be 01 00 00 00          mov    esi,0x1
+  401eae:       48 8d 3d e3 19 00 00    lea    rdi,[rip+0x19e3]        # 403898 <socket@plt+0x24d8>
+  401eb5:       e8 d6 f4 ff ff          call   401390 <fwrite@plt>
+  401eba:       48 8b 3d 3f 32 00 00    mov    rdi,QWORD PTR [rip+0x323f]        # 405100 <stdout@GLIBC_2.2.5>
+  401ec1:       e8 3a f4 ff ff          call   401300 <fflush@plt>
+  401ec6:       e9 5a f9 ff ff          jmp    401825 <socket@plt+0x465>
+  401ecb:       66 0f 6f 05 4d 3c 00    movdqa xmm0,XMMWORD PTR [rip+0x3c4d]        # 405b20 <stderr@GLIBC_2.2.5+0xa00>
+  401ed2:       00
+  401ed3:       66 0f ef c9             pxor   xmm1,xmm1
+  401ed7:       48 8b 15 22 32 00 00    mov    rdx,QWORD PTR [rip+0x3222]        # 405100 <stdout@GLIBC_2.2.5>
+  401ede:       66 0f 73 d8 08          psrldq xmm0,0x8
+  401ee3:       66 0f fc 05 35 3c 00    paddb  xmm0,XMMWORD PTR [rip+0x3c35]        # 405b20 <stderr@GLIBC_2.2.5+0xa00>
+  401eea:       00
+  401eeb:       66 0f f6 c1             psadbw xmm0,xmm1
+  401eef:       66 0f 7e c0             movd   eax,xmm0
+  401ef3:       83 e8 18                sub    eax,0x18
+  401ef6:       38 c1                   cmp    cl,al
+  401ef8:       48 89 d1                mov    rcx,rdx
+  401efb:       0f 85 4f fc ff ff       jne    401b50 <socket@plt+0x790>
+  401f01:       ba 7d 00 00 00          mov    edx,0x7d
+  401f06:       be 01 00 00 00          mov    esi,0x1
+  401f0b:       48 8d 3d c6 18 00 00    lea    rdi,[rip+0x18c6]        # 4037d8 <socket@plt+0x2418>
+  401f12:       e8 79 f4 ff ff          call   401390 <fwrite@plt>
+  401f17:       48 8b 3d e2 31 00 00    mov    rdi,QWORD PTR [rip+0x31e2]        # 405100 <stdout@GLIBC_2.2.5>
+  401f1e:       e8 dd f3 ff ff          call   401300 <fflush@plt>
+  401f23:       48 8d 3d f6 3b 00 00    lea    rdi,[rip+0x3bf6]        # 405b20 <stderr@GLIBC_2.2.5+0xa00>
+  401f2a:       ff 15 00 3c 00 00       call   QWORD PTR [rip+0x3c00]        # 405b30 <stderr@GLIBC_2.2.5+0xa10>
+  401f30:       e9 f0 f8 ff ff          jmp    401825 <socket@plt+0x465>
+  401f35:       4d 8d 44 34 20          lea    r8,[r12+rsi*1+0x20]
+  401f3a:       48 89 fa                mov    rdx,rdi
+  401f3d:       b9 40 00 00 00          mov    ecx,0x40
+  401f42:       31 c0                   xor    eax,eax
+  401f44:       be 20 00 00 00          mov    esi,0x20
+  401f49:       48 8d 3d 98 19 00 00    lea    rdi,[rip+0x1998]        # 4038e8 <socket@plt+0x2528>
+  401f50:       e8 bb f7 ff ff          call   401710 <socket@plt+0x350>
+  401f55:       49 c7 45 60 02 00 00    mov    QWORD PTR [r13+0x60],0x2
+  401f5c:       00
+  401f5d:       e9 c3 f8 ff ff          jmp    401825 <socket@plt+0x465>
+  401f62:       48 8b 0d 97 31 00 00    mov    rcx,QWORD PTR [rip+0x3197]        # 405100 <stdout@GLIBC_2.2.5>
+  401f69:       ba 39 00 00 00          mov    edx,0x39
+  401f6e:       be 01 00 00 00          mov    esi,0x1
+  401f73:       48 8d 3d de 18 00 00    lea    rdi,[rip+0x18de]        # 403858 <socket@plt+0x2498>
+  401f7a:       e8 11 f4 ff ff          call   401390 <fwrite@plt>
+  401f7f:       48 8b 3d 7a 31 00 00    mov    rdi,QWORD PTR [rip+0x317a]        # 405100 <stdout@GLIBC_2.2.5>
+  401f86:       e8 75 f3 ff ff          call   401300 <fflush@plt>
+  401f8b:       e9 95 f8 ff ff          jmp    401825 <socket@plt+0x465>
+  401f90:       f3 0f 1e fa             endbr64
+  401f94:       55                      push   rbp
+  401f95:       48 8d 2d 77 1a 00 00    lea    rbp,[rip+0x1a77]        # 403a13 <socket@plt+0x2653>
+  401f9c:       48 8d 3d 72 1a 00 00    lea    rdi,[rip+0x1a72]        # 403a15 <socket@plt+0x2655>
+  401fa3:       53                      push   rbx
+  401fa4:       48 89 ee                mov    rsi,rbp
+  401fa7:       48 81 ec 08 01 00 00    sub    rsp,0x108
+  401fae:       e8 ad f3 ff ff          call   401360 <fopen@plt>
+  401fb3:       48 85 c0                test   rax,rax
+  401fb6:       74 4d                   je     402005 <socket@plt+0xc45>
+  401fb8:       48 89 c3                mov    rbx,rax
+  401fbb:       48 89 e5                mov    rbp,rsp
+  401fbe:       48 89 da                mov    rdx,rbx
+  401fc1:       be 00 01 00 00          mov    esi,0x100
+  401fc6:       48 89 ef                mov    rdi,rbp
+  401fc9:       e8 e2 f2 ff ff          call   4012b0 <fgets@plt>
+  401fce:       48 85 c0                test   rax,rax
+  401fd1:       74 16                   je     401fe9 <socket@plt+0xc29>
+  401fd3:       48 89 ea                mov    rdx,rbp
+  401fd6:       48 8d 35 42 1a 00 00    lea    rsi,[rip+0x1a42]        # 403a1f <socket@plt+0x265f>
+  401fdd:       bf 02 00 00 00          mov    edi,0x2
+  401fe2:       31 c0                   xor    eax,eax
+  401fe4:       e8 47 f3 ff ff          call   401330 <__printf_chk@plt>
+  401fe9:       48 89 df                mov    rdi,rbx
+  401fec:       e8 6f f2 ff ff          call   401260 <fclose@plt>
+  401ff1:       bf 0a 00 00 00          mov    edi,0xa
+  401ff6:       e8 05 f2 ff ff          call   401200 <putchar@plt>
+  401ffb:       48 81 c4 08 01 00 00    add    rsp,0x108
+  402002:       5b                      pop    rbx
+  402003:       5d                      pop    rbp
+  402004:       c3                      ret
+  402005:       48 89 ee                mov    rsi,rbp
+  402008:       48 8d 3d 07 1a 00 00    lea    rdi,[rip+0x1a07]        # 403a16 <socket@plt+0x2656>
+  40200f:       e8 4c f3 ff ff          call   401360 <fopen@plt>
+  402014:       48 89 c3                mov    rbx,rax
+  402017:       48 85 c0                test   rax,rax
+  40201a:       75 9f                   jne    401fbb <socket@plt+0xbfb>
+  40201c:       48 81 c4 08 01 00 00    add    rsp,0x108
+  402023:       48 8d 3d 5e 19 00 00    lea    rdi,[rip+0x195e]        # 403988 <socket@plt+0x25c8>
+  40202a:       5b                      pop    rbx
+  40202b:       5d                      pop    rbp
+  40202c:       e9 0f f2 ff ff          jmp    401240 <puts@plt>
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# objdump -d -M intel \
+>   --start-address=0x4013d0 \
+>   --stop-address=0x402031 \
+>   service > functions.asm
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# strings -tx service | grep -E "WD-|крюч|вещь|flag"
+   340d : WD-%02X%02X.
+   371e : WD-%02X%02X
+   375d  WD-XXYY):
+   39f2  flag.txt)
+   39fd  WD-%2x%2x
+   3a15 /flag.txt
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# checksec --file=service
+RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      Symbols         FORTIFY Fortified       Fortifiable     FILE
+Partial RELRO   No canary found   NX enabled    No PIE          No RPATH   No RUNPATH   No Symbols        Yes   4      service
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# objdump -d -M intel service > service.asm
+
+┌──(root㉿WIN-RJNOOIG01MG)-[/mnt/c/Users/legalkin/Downloads/ctf-2026]
+└─# grep -n -A100 -B20 "401800" service.asm
+541-  4017b2:   e8 49 fb ff ff          call   401300 <fflush@plt>
+542-  4017b7:   48 81 c4 d8 00 00 00    add    rsp,0xd8
+543-  4017be:   c3                      ret
+544-  4017bf:   90                      nop
+545-  4017c0:   48 8b 15 49 39 00 00    mov    rdx,QWORD PTR [rip+0x3949]        # 405110 <stdin@GLIBC_2.2.5>
+546-  4017c7:   e9 e4 fa ff ff          jmp    4012b0 <fgets@plt>
+547-  4017cc:   0f 1f 40 00             nop    DWORD PTR [rax+0x0]
+548-  4017d0:   41 57                   push   r15
+549-  4017d2:   31 c0                   xor    eax,eax
+550-  4017d4:   b9 3b 01 00 00          mov    ecx,0x13b
+551-  4017d9:   41 56                   push   r14
+552-  4017db:   41 55                   push   r13
+553-  4017dd:   41 54                   push   r12
+554-  4017df:   4c 8d 25 7a 39 00 00    lea    r12,[rip+0x397a]        # 405160 <stderr@GLIBC_2.2.5+0x40>
+555-  4017e6:   55                      push   rbp
+556-  4017e7:   4c 89 e7                mov    rdi,r12
+557-  4017ea:   48 8d 2d 5f 1a 00 00    lea    rbp,[rip+0x1a5f]        # 403250 <socket@plt+0x1e90>
+558-  4017f1:   53                      push   rbx
+559-  4017f2:   48 81 ec b8 00 00 00    sub    rsp,0xb8
+560-  4017f9:   c7 05 3d 39 00 00 00    mov    DWORD PTR [rip+0x393d],0x0        # 405140 <stderr@GLIBC_2.2.5+0x20>
+561:  401800:   00 00 00
+562-  401803:   f3 48 ab                rep stos QWORD PTR [rdi],rax
+563-  401806:   48 8d 05 d3 fe ff ff    lea    rax,[rip+0xfffffffffffffed3]        # 4016e0 <socket@plt+0x320>
+564-  40180d:   48 8d 3d 94 18 00 00    lea    rdi,[rip+0x1894]        # 4030a8 <socket@plt+0x1ce8>
+565-  401814:   48 89 05 15 43 00 00    mov    QWORD PTR [rip+0x4315],rax        # 405b30 <stderr@GLIBC_2.2.5+0xa10>
+566-  40181b:   48 8d 5c 24 40          lea    rbx,[rsp+0x40]
+567-  401820:   e8 cb fe ff ff          call   4016f0 <socket@plt+0x330>
+568-  401825:   48 8b 0d d4 38 00 00    mov    rcx,QWORD PTR [rip+0x38d4]        # 405100 <stdout@GLIBC_2.2.5>
+569-  40182c:   ba af 00 00 00          mov    edx,0xaf
+570-  401831:   be 01 00 00 00          mov    esi,0x1
+571-  401836:   48 89 ef                mov    rdi,rbp
+572-  401839:   e8 52 fb ff ff          call   401390 <fwrite@plt>
+573-  40183e:   48 8b 3d bb 38 00 00    mov    rdi,QWORD PTR [rip+0x38bb]        # 405100 <stdout@GLIBC_2.2.5>
+574-  401845:   e8 b6 fa ff ff          call   401300 <fflush@plt>
+575-  40184a:   48 8b 15 bf 38 00 00    mov    rdx,QWORD PTR [rip+0x38bf]        # 405110 <stdin@GLIBC_2.2.5>
+576-  401851:   be 10 00 00 00          mov    esi,0x10
+577-  401856:   48 89 df                mov    rdi,rbx
+578-  401859:   e8 52 fa ff ff          call   4012b0 <fgets@plt>
+579-  40185e:   48 85 c0                test   rax,rax
+580-  401861:   0f 84 de 01 00 00       je     401a45 <socket@plt+0x685>
+581-  401867:   31 f6                   xor    esi,esi
+582-  401869:   ba 0a 00 00 00          mov    edx,0xa
+583-  40186e:   48 89 df                mov    rdi,rbx
+584-  401871:   e8 7a fa ff ff          call   4012f0 <strtol@plt>
+585-  401876:   83 f8 03                cmp    eax,0x3
+586-  401879:   0f 84 e1 01 00 00       je     401a60 <socket@plt+0x6a0>
+587-  40187f:   0f 8f ab 01 00 00       jg     401a30 <socket@plt+0x670>
+588-  401885:   83 f8 01                cmp    eax,0x1
+589-  401888:   0f 84 0a 03 00 00       je     401b98 <socket@plt+0x7d8>
+590-  40188e:   83 f8 02                cmp    eax,0x2
+591-  401891:   0f 85 e9 02 00 00       jne    401b80 <socket@plt+0x7c0>
+592-  401897:   ba 7d 00 00 00          mov    edx,0x7d
+593-  40189c:   48 8b 0d 5d 38 00 00    mov    rcx,QWORD PTR [rip+0x385d]        # 405100 <stdout@GLIBC_2.2.5>
+594-  4018a3:   be 01 00 00 00          mov    esi,0x1
+595-  4018a8:   48 8d 3d b1 1b 00 00    lea    rdi,[rip+0x1bb1]        # 403460 <socket@plt+0x20a0>
+596-  4018af:   4c 8d 6c 24 70          lea    r13,[rsp+0x70]
+597-  4018b4:   e8 d7 fa ff ff          call   401390 <fwrite@plt>
+598-  4018b9:   48 8b 3d 40 38 00 00    mov    rdi,QWORD PTR [rip+0x3840]        # 405100 <stdout@GLIBC_2.2.5>
+599-  4018c0:   e8 3b fa ff ff          call   401300 <fflush@plt>
+600-  4018c5:   48 8b 15 44 38 00 00    mov    rdx,QWORD PTR [rip+0x3844]        # 405110 <stdin@GLIBC_2.2.5>
+601-  4018cc:   be 40 00 00 00          mov    esi,0x40
+602-  4018d1:   4c 89 ef                mov    rdi,r13
+603-  4018d4:   e8 d7 f9 ff ff          call   4012b0 <fgets@plt>
+604-  4018d9:   48 85 c0                test   rax,rax
+605-  4018dc:   0f 84 67 04 00 00       je     401d49 <socket@plt+0x989>
+606-  4018e2:   ba 0a 00 00 00          mov    edx,0xa
+607-  4018e7:   31 f6                   xor    esi,esi
+608-  4018e9:   4c 89 ef                mov    rdi,r13
+609-  4018ec:   e8 ff f9 ff ff          call   4012f0 <strtol@plt>
+610-  4018f1:   49 89 c6                mov    r14,rax
+611-  4018f4:   83 f8 3c                cmp    eax,0x3c
+612-  4018f7:   0f 87 4c 04 00 00       ja     401d49 <socket@plt+0x989>
+613-  4018fd:   45 31 ff                xor    r15d,r15d
+614-  401900:   89 44 24 10             mov    DWORD PTR [rsp+0x10],eax
+615-  401904:   48 8d 7c 24 50          lea    rdi,[rsp+0x50]
+616-  401909:   b9 08 00 00 00          mov    ecx,0x8
+617-  40190e:   44 89 f8                mov    eax,r15d
+618-  401911:   48 89 7c 24 08          mov    QWORD PTR [rsp+0x8],rdi
+619-  401916:   ba 53 00 00 00          mov    edx,0x53
+620-  40191b:   be 01 00 00 00          mov    esi,0x1
+621-  401920:   f3 ab                   rep stos DWORD PTR [rdi],eax
+622-  401922:   48 8b 0d d7 37 00 00    mov    rcx,QWORD PTR [rip+0x37d7]        # 405100 <stdout@GLIBC_2.2.5>
+623-  401929:   48 8d 3d 38 1c 00 00    lea    rdi,[rip+0x1c38]        # 403568 <socket@plt+0x21a8>
+624-  401930:   e8 5b fa ff ff          call   401390 <fwrite@plt>
+625-  401935:   48 8b 3d c4 37 00 00    mov    rdi,QWORD PTR [rip+0x37c4]        # 405100 <stdout@GLIBC_2.2.5>
+626-  40193c:   e8 bf f9 ff ff          call   401300 <fflush@plt>
+627-  401941:   48 8b 7c 24 08          mov    rdi,QWORD PTR [rsp+0x8]
+628-  401946:   be 20 00 00 00          mov    esi,0x20
+629-  40194b:   e8 70 fe ff ff          call   4017c0 <socket@plt+0x400>
+630-  401950:   4d 63 d6                movsxd r10,r14d
+631-  401953:   b8 d8 09 00 00          mov    eax,0x9d8
+632-  401958:   4d 6b d2 68             imul   r10,r10,0x68
+633-  40195c:   49 39 c2                cmp    r10,rax
+634-  40195f:   4f 8d 1c 14             lea    r11,[r12+r10*1]
+635-  401963:   49 0f 43 c2             cmovae rax,r10
+636-  401967:   49 89 c1                mov    r9,rax
+637-  40196a:   4d 29 d1                sub    r9,r10
+638-  40196d:   41 83 fe 17             cmp    r14d,0x17
+639-  401971:   0f 8e 54 04 00 00       jle    401dcb <socket@plt+0xa0b>
+640-  401977:   4c 8b 2d 82 37 00 00    mov    r13,QWORD PTR [rip+0x3782]        # 405100 <stdout@GLIBC_2.2.5>
+641-  40197e:   41 83 fe 18             cmp    r14d,0x18
+642-  401982:   0f 85 19 04 00 00       jne    401da1 <socket@plt+0x9e1>
+643-  401988:   b8 d8 09 00 00          mov    eax,0x9d8
+644-  40198d:   48 8b 74 24 08          mov    rsi,QWORD PTR [rsp+0x8]
+645-  401992:   4c 89 df                mov    rdi,r11
+646-  401995:   4c 89 5c 24 08          mov    QWORD PTR [rsp+0x8],r11
+647-  40199a:   49 39 c1                cmp    r9,rax
+648-  40199d:   49 0f 43 c1             cmovae rax,r9
+649-  4019a1:   48 8d 50 e8             lea    rdx,[rax-0x18]
+650-  4019a5:   48 39 c2                cmp    rdx,rax
+651-  4019a8:   48 0f 42 d0             cmovb  rdx,rax
+652-  4019ac:   49 29 c1                sub    r9,rax
+653-  4019af:   4a 8d 0c 0a             lea    rcx,[rdx+r9*1]
+654-  4019b3:   ba 18 00 00 00          mov    edx,0x18
+655-  4019b8:   e8 23 f9 ff ff          call   4012e0 <__memcpy_chk@plt>
+656-  4019bd:   4c 89 e9                mov    rcx,r13
+657-  4019c0:   ba 66 00 00 00          mov    edx,0x66
+658-  4019c5:   be 01 00 00 00          mov    esi,0x1
+659-  4019ca:   48 8d 3d 37 1c 00 00    lea    rdi,[rip+0x1c37]        # 403608 <socket@plt+0x2248>
+660-  4019d1:   e8 ba f9 ff ff          call   401390 <fwrite@plt>
+661-  4019d6:   48 8b 3d 23 37 00 00    mov    rdi,QWORD PTR [rip+0x3723]        # 405100 <stdout@GLIBC_2.2.5>
+
+strings -tx service | grep -E "WD-|крюч|вещь|flag"
+   340d : WD-%02X%02X.
+   371e : WD-%02X%02X
+   375d  WD-XXYY):
+   39f2  flag.txt)
+   39fd  WD-%2x%2x
+   3a15 /flag.txt
