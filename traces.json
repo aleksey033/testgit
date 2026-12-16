@@ -1,0 +1,30 @@
+{
+  "base": {
+    "A": "ES",
+    "B": "EW",
+    "C": "NW",
+    "D": "NE",
+    "E": "SW",
+    "F": "NS"
+  },
+  "probes": [
+    {
+      "glyph": "B",
+      "phase": 1,
+      "exit": "W",
+      "allowed": false
+    },
+    {
+      "glyph": "C",
+      "phase": 1,
+      "exit": "E",
+      "allowed": true
+    },
+    {
+      "glyph": "C",
+      "phase": 2,
+      "exit": "N",
+      "allowed": false
+    }
+  ]
+}
